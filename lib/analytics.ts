@@ -1,5 +1,5 @@
 export const GTM_ID =
-    process.env.NEXT_PUBLIC_GTM_ID || "GTM-REPLACE_WITH_OUR_CONTAINER_ID";
+    process.env.NEXT_PUBLIC_GTM_ID || "GTM-MHCL2XW2";
 
 // Reference only — configured inside the GTM container's Google Tag, never hardcoded as a separate gtag.js script.
 export const GA4_MEASUREMENT_ID_REFERENCE = "G-PQE8BQHBTQ";
@@ -19,12 +19,22 @@ const SENSITIVE_PARAM_KEYS = new Set([
     "whatsapp",
     "message",
     "company",
+    "address",
+    "user",
+    "username",
     "token",
     "access_key",
     "password",
     "passwd",
     "secret",
 ]);
+
+const PHONE_LIKE_PATTERN = /^(?:\+?\d[\d\s\-()]{7,}\d)$/;
+
+function isPiiValue(val: string): boolean {
+    const trimmed = val.trim();
+    return trimmed.includes("@") || PHONE_LIKE_PATTERN.test(trimmed);
+}
 
 declare global {
     interface Window {
@@ -41,10 +51,8 @@ export function sanitizeUrlForAnalytics(rawUrl: string): string {
         const parsed = new URL(rawUrl, "https://theairco.ai");
         for (const key of Array.from(parsed.searchParams.keys())) {
             const lower = key.toLowerCase();
-            if (
-                SENSITIVE_PARAM_KEYS.has(lower) ||
-                parsed.searchParams.get(key)?.includes("@")
-            ) {
+            const val = parsed.searchParams.get(key) || "";
+            if (SENSITIVE_PARAM_KEYS.has(lower) || isPiiValue(val)) {
                 parsed.searchParams.delete(key);
             }
         }
@@ -55,7 +63,7 @@ export function sanitizeUrlForAnalytics(rawUrl: string): string {
 }
 
 /**
- * Safely pushes an event payload to window.dataLayer with PII keys removed.
+ * Safely pushes an event payload to window.dataLayer with PII keys and values removed.
  */
 export function pushToDataLayer(payload: Record<string, unknown>): void {
     if (typeof window === "undefined") return;
@@ -64,7 +72,7 @@ export function pushToDataLayer(payload: Record<string, unknown>): void {
     const safePayload: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(payload)) {
         if (SENSITIVE_PARAM_KEYS.has(key.toLowerCase())) continue;
-        if (typeof value === "string" && value.includes("@") && key !== "event") {
+        if (typeof value === "string" && key !== "event" && isPiiValue(value)) {
             continue;
         }
         safePayload[key] = value;

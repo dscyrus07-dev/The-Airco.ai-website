@@ -10,28 +10,36 @@ import { GTM_ID, pushToDataLayer, sanitizeUrlForAnalytics } from "@/lib/analytic
  */
 export function GTMPageViewTracker() {
     const pathname = usePathname();
-    const isInitialLoad = useRef(true);
+    const lastTrackedPath = useRef<string | null>(null);
 
     useEffect(() => {
         if (!pathname) return;
 
-        if (isInitialLoad.current) {
-            isInitialLoad.current = false;
+        const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
+
+        // Skip initial page load (handled automatically by GTM's gtm.js bootstrap)
+        if (lastTrackedPath.current === null) {
+            lastTrackedPath.current = normalizedPath;
             return;
         }
 
-        const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
-        const safeLocation =
-            typeof window !== "undefined"
-                ? sanitizeUrlForAnalytics(window.location.href)
-                : `https://theairco.ai${normalizedPath}`;
+        // Guard against duplicate triggers on the same route
+        if (lastTrackedPath.current === normalizedPath) {
+            return;
+        }
+        lastTrackedPath.current = normalizedPath;
 
-        pushToDataLayer({
-            event: "spa_page_view",
-            page_path: normalizedPath,
-            page_location: safeLocation,
-            page_title: typeof document !== "undefined" ? document.title : "",
+        const rafId = window.requestAnimationFrame(() => {
+            const safeLocation = sanitizeUrlForAnalytics(window.location.href);
+            pushToDataLayer({
+                event: "spa_page_view",
+                page_path: normalizedPath,
+                page_location: safeLocation,
+                page_title: document.title || "",
+            });
         });
+
+        return () => window.cancelAnimationFrame(rafId);
     }, [pathname]);
 
     return null;

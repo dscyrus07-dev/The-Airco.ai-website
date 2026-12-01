@@ -390,6 +390,24 @@ export function AircoSecureDashboard() {
                         </div>
                     </motion.div>
                 </AnimatePresence>
+
+                {/* Server-rendered index of all dashboard screens for non-JS crawlers */}
+                <div className="sr-only">
+                    {screens.slice(1).map((s) => (
+                        <div key={`ssr-${s.id}`}>
+                            <h3>
+                                {s.label}: {s.headline}
+                            </h3>
+                            <ul>
+                                {s.explain.map((item) => (
+                                    <li key={item.stat}>
+                                        <strong>{item.stat}:</strong> {item.what}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
             </div>
         </section>
     );

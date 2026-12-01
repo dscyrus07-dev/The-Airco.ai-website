@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
 
   /* Generate ETags for better caching */
   generateEtags: true,
+
+  /* Build-time public environment defaults for static export */
+  env: {
+    NEXT_PUBLIC_GTM_ID: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-MHCL2XW2',
+  },
 };
 
 export default nextConfig;

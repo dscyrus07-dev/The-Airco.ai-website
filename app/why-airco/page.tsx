@@ -7,14 +7,18 @@ import { PrimaryButton, SecondaryButton } from "@/components/site/Buttons";
 import { SectionHeading, ShimmerText, FadeIn } from "@/components/ui/section";
 import { SwimlaneDiagram } from "@/components/visuals/diagrams";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { constructMetadata } from "@/lib/metadata";
+import { buildWhyAircoPageSchema } from "@/lib/schema";
 import { products } from "@/lib/data/products";
 import { industries } from "@/lib/data/industries";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructMetadata({
     title: "Why AiRCO | One Intelligence Layer, Across Every Kind of Data",
     description:
         "Enterprises don't have a data shortage. They have an intelligence problem. AiRCO brings video, audio, documents, conversations, text, and operational systems into a unified intelligence layer.",
-};
+    path: "/why-airco/",
+});
 
 const approachSteps = [
     {
@@ -91,6 +95,7 @@ const deepUses = ["Documents", "Tenders", "Customer conversations", "Research", 
 export default function WhyAircoPage() {
     return (
         <SiteShell>
+            <JsonLd data={buildWhyAircoPageSchema()} />
             <PageHero
                 eyebrow="Why AiRCO"
                 title="One Layer of Intelligence, Across Every Kind of Data."

@@ -5,18 +5,23 @@ import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 import FinalCTA from "@/components/site/FinalCTA";
 import { FadeIn } from "@/components/ui/section";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { constructMetadata } from "@/lib/metadata";
+import { buildSolutionsPageSchema } from "@/lib/schema";
 import { solutionCategories } from "@/lib/data/solutions";
 import { products } from "@/lib/data/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructMetadata({
     title: "Solutions | Intelligence for Every Kind of Data — AiRCO",
     description:
         "AiRCO's solutions are organised around the type of data they work with — video, audio, documents and text, conversational AI, autonomous agents, and data centre infrastructure.",
-};
+    path: "/solutions/",
+});
 
 export default function SolutionsPage() {
     return (
         <SiteShell>
+            <JsonLd data={buildSolutionsPageSchema(products)} />
             <PageHero
                 eyebrow="Solutions"
                 title="Intelligence for Every Kind of Data"

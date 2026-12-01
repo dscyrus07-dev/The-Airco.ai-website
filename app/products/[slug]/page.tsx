@@ -12,6 +12,9 @@ import { FlowChart } from "@/components/visuals/FlowChart";
 import { AircoSecureDashboard } from "@/components/visuals/AircoSecureDashboard";
 import { AircoSecureExtras } from "@/components/visuals/AircoSecureExtras";
 import { AircoSecureCapabilitiesFlow } from "@/components/visuals/AircoSecureCapabilitiesFlow";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { constructMetadata } from "@/lib/metadata";
+import { buildProductPageSchema } from "@/lib/schema";
 import { products, getProduct } from "@/lib/data/products";
 
 const productImages: Record<string, string> = {
@@ -30,10 +33,11 @@ export async function generateMetadata({
     const { slug } = await params;
     const product = getProduct(slug);
     if (!product) return {};
-    return {
+    return constructMetadata({
         title: `${product.name} | ${product.tagline} — AiRCO`,
         description: product.description,
-    };
+        path: `/products/${product.slug}/`,
+    });
 }
 
 export default async function ProductPage({
@@ -51,6 +55,7 @@ export default async function ProductPage({
 
     return (
         <SiteShell>
+            <JsonLd data={buildProductPageSchema(product)} />
             <PageHero eyebrow={product.category} title={product.tagline} description={product.description}>
                 <PrimaryButton href="/contact">{product.cta}</PrimaryButton>
             </PageHero>

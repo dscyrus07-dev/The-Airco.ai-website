@@ -3,6 +3,12 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import {
+    GTMHeadScript,
+    GTMNoScript,
+    GTMPageViewTracker,
+} from "@/components/analytics/GoogleTagManager";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
     constructMetadata,
     organizationSchema,
     websiteSchema,
@@ -14,6 +20,7 @@ export const metadata: Metadata = constructMetadata({
     title: "AiRCO | Enterprise AI & Data Intelligence",
     description:
         "AiRCO brings your organisation's fragmented data — video, audio, documents, conversations, and operations — into one intelligence layer, so your teams can see clearly and decide faster.",
+    path: "/",
 });
 
 export default function RootLayout({
@@ -24,18 +31,12 @@ export default function RootLayout({
     return (
         <html lang="en" className="dark">
             <head>
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(organizationSchema),
-                    }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(websiteSchema),
-                    }}
-                />
+                <GTMHeadScript />
+                <JsonLd data={organizationSchema} />
+                <JsonLd data={websiteSchema} />
+                <noscript>
+                    <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+                </noscript>
 
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -53,6 +54,8 @@ export default function RootLayout({
                 <meta name="mobile-web-app-capable" content="yes" />
             </head>
             <body className={outfit.className}>
+                <GTMNoScript />
+                <GTMPageViewTracker />
                 <SmoothScroll>{children}</SmoothScroll>
             </body>
         </html>

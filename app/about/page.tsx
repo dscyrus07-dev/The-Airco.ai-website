@@ -6,12 +6,16 @@ import { PrimaryButton } from "@/components/site/Buttons";
 import { SectionHeading, ShimmerText, FadeIn } from "@/components/ui/section";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Traction } from "@/components/visuals/Traction";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { constructMetadata } from "@/lib/metadata";
+import { buildAboutPageSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructMetadata({
     title: "About AiRCO | Data Should Be Understood, Not Just Stored",
     description:
         "AiRCO — AI Revolution Company Pvt Ltd, Mumbai — is a data analytics company specialising in transforming raw, unstructured data into meaningful, structured information.",
-};
+    path: "/about/",
+});
 
 const beliefs = [
     {
@@ -110,6 +114,7 @@ const certifiedScope = ["Collection", "Processing", "Storage", "Analysis"];
 export default function AboutPage() {
     return (
         <SiteShell>
+            <JsonLd data={buildAboutPageSchema()} />
             <PageHero
                 eyebrow="About AiRCO"
                 title="Built Around a Simple Idea: Data Should Be Understood, Not Just Stored."

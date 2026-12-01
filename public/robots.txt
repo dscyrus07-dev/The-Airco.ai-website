@@ -35,24 +35,23 @@ User-agent: Claude-User
 Allow: /
 
 # ============================================================================
-# 2. AI Model Training Crawlers (ALLOWED by default)
-# To disallow AI model training while keeping AI search/citation active,
-# change "Allow: /" to "Disallow: /" in this block only.
+# 2. AI Model Training Crawlers (DISALLOWED)
+# Blocks AI model training while keeping AI search/citation active in Block 1.
 # ============================================================================
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
 
 # ============================================================================
 # 3. Default Policy for All Other Crawlers

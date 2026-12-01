@@ -6,6 +6,9 @@ import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 import FinalCTA from "@/components/site/FinalCTA";
 import { SectionHeading, FadeIn } from "@/components/ui/section";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { constructMetadata } from "@/lib/metadata";
+import { buildIndustryPageSchema } from "@/lib/schema";
 import { industries, getIndustry } from "@/lib/data/industries";
 import { products } from "@/lib/data/products";
 
@@ -21,10 +24,11 @@ export async function generateMetadata({
     const { slug } = await params;
     const industry = getIndustry(slug);
     if (!industry) return {};
-    return {
+    return constructMetadata({
         title: `${industry.name} | ${industry.headline} — AiRCO`,
         description: industry.intro,
-    };
+        path: `/industries/${industry.slug}/`,
+    });
 }
 
 export default async function IndustryPage({
@@ -42,6 +46,7 @@ export default async function IndustryPage({
 
     return (
         <SiteShell>
+            <JsonLd data={buildIndustryPageSchema(industry, relevantProducts)} />
             <PageHero
                 eyebrow={industry.name}
                 title={industry.headline}

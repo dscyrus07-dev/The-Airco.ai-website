@@ -1,87 +1,82 @@
 import { Metadata } from "next";
+import {
+    SITE_URL,
+    toAbsoluteUrl,
+    buildOrganizationSchema,
+    buildWebsiteSchema,
+} from "@/lib/schema";
 
 export const siteConfig = {
     name: "AiRCO",
     description:
         "AiRCO — AI Revolution Company Pvt Ltd — turns your organisation's fragmented data into structured, actionable intelligence across video, audio, documents, text, and conversations.",
-    url: "https://theairco.ai",
-    ogImage: "https://theairco.ai/images/og-image.png",
-    links: {
-        twitter: "https://twitter.com/theairco",
-        linkedin: "https://www.linkedin.com/company/theairco",
-        website: "https://www.the-airco.com",
-    },
+    url: SITE_URL,
+    ogImage: `${SITE_URL}/images/og-image.png`,
 };
 
 export const keywords = [
-    // Primary Keywords
-    "AI analytics platform",
-    "business intelligence software",
-    "AI-powered insights",
-    "predictive analytics",
-    "data visualization",
+    // Brand & Entity
+    "AiRCO",
+    "AI Revolution Company Pvt Ltd",
+    "Enterprise AI India",
+    "Data intelligence platform",
 
-    // Secondary Keywords
-    "machine learning analytics",
-    "KPI dashboard",
-    "real-time analytics",
-    "automated business intelligence",
-    "AI data analysis",
+    // Solutions
+    "Airco Secure",
+    "Airco VMS",
+    "Airco Geetika",
+    "Airco Insights",
+    "Airco Chatbot",
+    "Airco Tendermate",
+    "Airco LeadGen",
+    "Data Centre Consultation",
+    "Data Centre Maintenance",
+    "Data Centre Feasibility Study",
 
-    // Long-tail Keywords
-    "AI analytics for business decisions",
-    "automated business intelligence platform",
-    "real-time data insights dashboard",
-    "predictive analytics software",
-    "AI-powered data visualization",
-    "business intelligence with machine learning",
-
-    // Product-specific
-    "AiRCo Insights",
-    "AiRCo Secure",
-    "AiRCo PMS",
-    "AiRCo Bot",
-    "AI security surveillance",
-    "smart hospitality management",
+    // Capability & Category Keywords
+    "AI video surveillance for existing CCTV",
+    "video management system",
+    "speech and audio intelligence",
+    "AI bank statement analysis tool India",
+    "tender document compliance AI",
     "conversational AI assistant",
-
-    // Industry-specific
-    "enterprise analytics",
-    "financial analytics AI",
-    "retail analytics platform",
-    "healthcare data insights",
-    "manufacturing analytics",
+    "autonomous AI lead generation",
+    "data centre infrastructure advisory",
 ];
 
 export function constructMetadata({
-    title = siteConfig.name,
+    title = `${siteConfig.name} | Enterprise AI & Data Intelligence`,
     description = siteConfig.description,
+    path = "/",
     image = siteConfig.ogImage,
     icons = "/favicon.ico",
     noIndex = false,
 }: {
     title?: string;
     description?: string;
+    path?: string;
     image?: string;
     icons?: string;
     noIndex?: boolean;
 } = {}): Metadata {
+    const canonicalUrl = toAbsoluteUrl(path);
+
     return {
         title,
         description,
         keywords,
         authors: [
             {
-                name: "TheAiRCo",
-                url: "https://www.the-airco.com",
+                name: "AiRCO",
+                url: `${siteConfig.url}/`,
             },
         ],
-        creator: "TheAiRCo",
-        publisher: "TheAiRCo",
+        creator: "AiRCO",
+        publisher: "AiRCO",
         openGraph: {
             type: "website",
-            locale: "en_US",
-            url: siteConfig.url,
+            locale: "en_IN",
+            url: canonicalUrl,
             title,
             description,
             siteName: siteConfig.name,
@@ -99,7 +94,6 @@ export function constructMetadata({
             title,
             description,
             images: [image],
-            creator: "@theairco",
         },
         icons,
         metadataBase: new URL(siteConfig.url),
@@ -115,122 +109,10 @@ export function constructMetadata({
             },
         },
         alternates: {
-            canonical: siteConfig.url,
+            canonical: canonicalUrl,
         },
     };
 }
 
-// JSON-LD Structured Data
-export const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "AiRCO — AI Revolution Company Pvt Ltd",
-    alternateName: "AiRCO",
-    url: "https://www.the-airco.com",
-    logo: "https://theairco.ai/logo.png",
-    description:
-        "Data analytics company specialising in transforming raw, unstructured data — video, audio, documents, text, and conversations — into structured, actionable intelligence.",
-    sameAs: [
-        "https://twitter.com/theairco",
-        "https://www.linkedin.com/company/theairco",
-        "https://theairco.ai",
-    ],
-    contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "Customer Service",
-        email: "info@the-airco.com",
-        availableLanguage: ["English"],
-    },
-    address: {
-        "@type": "PostalAddress",
-        addressLocality: "Mumbai",
-        addressCountry: "IN",
-    },
-};
-
-export const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "AiRCo Insights",
-    url: "https://theairco.ai",
-    description: siteConfig.description,
-    publisher: {
-        "@type": "Organization",
-        name: "TheAiRCo",
-    },
-    potentialAction: {
-        "@type": "SearchAction",
-        target: {
-            "@type": "EntryPoint",
-            urlTemplate: "https://theairco.ai/?s={search_term_string}",
-        },
-        "query-input": "required name=search_term_string",
-    },
-};
-
-export const softwareApplicationSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "AiRCo Insights",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-    },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        ratingCount: "127",
-    },
-    description: siteConfig.description,
-    screenshot: "https://theairco.ai/images/og-image.png",
-    featureList: [
-        "AI-Powered Analytics",
-        "Real-time Data Visualization",
-        "Predictive Insights",
-        "Automated Reporting",
-        "KPI Tracking",
-        "Multi-source Data Integration",
-    ],
-};
-
-export const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-        {
-            "@type": "Question",
-            name: "What is AiRCo Insights?",
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: "AiRCo Insights is an AI-powered business intelligence platform that transforms complex data into clear, actionable insights. It helps organizations make faster, smarter decisions through predictive analytics, real-time visualization, and automated reporting.",
-            },
-        },
-        {
-            "@type": "Question",
-            name: "How does AI-powered analytics work?",
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: "Our AI algorithms analyze your business data in real-time, identifying patterns, trends, and anomalies. The system uses machine learning to provide predictive insights and automated recommendations, helping you stay ahead of market changes.",
-            },
-        },
-        {
-            "@type": "Question",
-            name: "What industries does AiRCo Insights serve?",
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: "AiRCo Insights serves multiple industries including finance, retail, healthcare, manufacturing, and hospitality. Our platform is customizable to meet specific industry requirements and compliance standards.",
-            },
-        },
-        {
-            "@type": "Question",
-            name: "Is my data secure with AiRCo?",
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: "Yes, security is our top priority. We implement enterprise-grade encryption, secure data storage, role-based access control, and comply with international data protection standards including GDPR and SOC 2.",
-            },
-        },
-    ],
-};
+export const organizationSchema = buildOrganizationSchema();
+export const websiteSchema = buildWebsiteSchema();
